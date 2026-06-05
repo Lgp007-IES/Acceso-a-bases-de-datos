@@ -20,7 +20,16 @@ public class Main {
 
         System.out.println("--------------------");
         System.out.println("--------------------");
-        //vueloDAO.insertarVuelo(new Vuelo("asd","aeropuerto","ciudad","aerolinea",3));
+
+        Optional<Vuelo> OpVuelo3 = vueloDAO.getVueloByNumeroVuelo("asd");
+        if (OpVuelo3.isPresent())
+            System.out.println("Este vuelo ya existe");
+        else {
+            vueloDAO.insertarVuelo(new Vuelo("asd", "aeropuerto", "ciudad", "aerolinea", 3));
+            System.out.println("Vuelo insertado");
+        }
+        System.out.println("--------------------");
+        System.out.println("--------------------");
         vueloDAO.getAllVuelos().forEach(System.out::println);
         vueloDAO.actualizarDuracionVuelo("asd",8);
         System.out.println();

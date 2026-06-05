@@ -2,13 +2,13 @@ package mock_examen.modelo;
 
 
 public class Vuelo {
-    private String numeroVuelo;
+    private final String numeroVuelo;
     private String aeropuertoSalida;
     private String ciudadDestino;
     private String aerolinea;
-    private int duracionVuelo;
+    private float duracionVuelo;
 
-    public Vuelo(String numeroVuelo, String aeropuertoSalida, String ciudadDestino, String aerolinea, int duracionVuelo) {
+    public Vuelo(String numeroVuelo, String aeropuertoSalida, String ciudadDestino, String aerolinea, float duracionVuelo) {
         this.numeroVuelo = numeroVuelo;
         this.aeropuertoSalida = aeropuertoSalida;
         this.ciudadDestino = ciudadDestino;
@@ -19,9 +19,9 @@ public class Vuelo {
     public String getNumeroVuelo() {
         return numeroVuelo;
     }
-    public void setNumeroVuelo(String numeroVuelo) {
+    /*public void setNumeroVuelo(String numeroVuelo) {
         this.numeroVuelo = numeroVuelo;
-    }
+    }*/
     public String getAeropuertoSalida() {
         return aeropuertoSalida;
     }
@@ -40,7 +40,7 @@ public class Vuelo {
     public void setAerolinea(String aerolinea) {
         this.aerolinea = aerolinea;
     }
-    public int getDuracionVuelo() {
+    public float getDuracionVuelo() {
         return duracionVuelo;
     }
     public void setDuracionVuelo(int duracionVuelo) {
@@ -49,6 +49,6 @@ public class Vuelo {
 
     @Override
     public String toString() {
-        return String.format("%s, %s, %s, %s, %d",numeroVuelo,aeropuertoSalida,ciudadDestino,aerolinea,duracionVuelo);
+        return String.format("%s, %s, %s, %s, %.2f",numeroVuelo,aeropuertoSalida,ciudadDestino,aerolinea,duracionVuelo);
     }
 }

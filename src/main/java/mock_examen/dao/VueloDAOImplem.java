@@ -24,7 +24,7 @@ public class VueloDAOImplem implements VueloDAO{
                         resultado.getString(2),
                         resultado.getString(3),
                         resultado.getString(4),
-                        resultado.getInt(5)
+                        resultado.getFloat(5)
                 );
                 vuelos.add(vuelo);
             }
@@ -47,7 +47,7 @@ public class VueloDAOImplem implements VueloDAO{
                         resultado.getString(2),
                         resultado.getString(3),
                         resultado.getString(4),
-                        resultado.getInt(5)
+                        resultado.getFloat(5)
                 );
             }
         } catch (SQLException e) {
@@ -64,7 +64,7 @@ public class VueloDAOImplem implements VueloDAO{
             PrepStatement.setString(2, vuelo.getAeropuertoSalida());
             PrepStatement.setString(3, vuelo.getCiudadDestino());
             PrepStatement.setString(4, vuelo.getAerolinea());
-            PrepStatement.setInt(5, vuelo.getDuracionVuelo());
+            PrepStatement.setFloat(5, vuelo.getDuracionVuelo());
             PrepStatement.executeUpdate();
             System.out.println("Vuelo Insertado");
         } catch (SQLException e) {
@@ -76,7 +76,7 @@ public class VueloDAOImplem implements VueloDAO{
     public void actualizarDuracionVuelo(String numeroVuelo, int nuevaDuracion) {
         String sql = "UPDATE vuelos SET duracionVuelo = ? WHERE numeroVuelo LIKE ?;";
         try (PreparedStatement PrepStatement = conn.prepareStatement(sql)) {
-            PrepStatement.setInt(1, nuevaDuracion);
+            PrepStatement.setFloat(1, nuevaDuracion);
             PrepStatement.setString(2,numeroVuelo);
             PrepStatement.executeUpdate();
         } catch (SQLException e) {
